@@ -356,7 +356,7 @@ RULES = [
     {"id": "R041", "if_all": ["A121", "A189"], "if_any": [], "then": ["A206", "A192"], "advice": "A personal loan fits when you have solid repayment capacity for general needs."},
     {"id": "R042", "if_all": ["A121", "A131"], "if_any": [], "then": ["A216", "A198", "A226"], "advice": "Large unsecured personal loans often carry higher interest rates."},
     {"id": "R043", "if_all": ["A122", "A163"], "if_any": ["A138", "A139"], "then": ["A207", "A221", "A177"], "advice": "Home financing fits when down payment is ready and property title/valuation are verified."},
-        {"id": "R044", "if_all": ["A122", "A164"], "if_any": [], "then": ["A201", "A235"], "advice": "Preparing a down payment improves home loan terms and reduces monthly burden."},
+    {"id": "R044", "if_all": ["A122", "A164"], "if_any": [], "then": ["A201", "A235"], "advice": "Preparing a down payment improves home loan terms and reduces monthly burden."},
     {"id": "R045", "if_all": ["A123"], "if_any": ["A141", "A142", "A143"], "then": ["A208", "A179", "A220"], "advice": "Auto financing typically requires vehicle details, quotation, and insurance coverage."},
     {"id": "R046", "if_all": ["A124"], "if_any": ["A144", "A145", "A146"], "then": ["A209", "A267"], "advice": "Business loans evaluate business cash flow, purpose, and operating stability."},
     {"id": "R047", "if_all": ["A125"], "if_any": ["A147", "A148"], "then": ["A210", "A180"], "advice": "Education financing aligns with tuition/study costs and admission documentation."},
@@ -619,4 +619,39 @@ def parse_natural_language(user_text: str) -> set:
 # 4. INFERENCE ENGINE (FORWARD CHAINING)
 # ==========================================
 def run_inference_engine(initial_assertions, rules=RULES) -> dict:
-    active_facts = se
+    active_facts = set(initial_assertions)
+    fired_rules = []
+    advices = []
+    fired_rule_ids = set()
+
+    changed = True
+    while changed:
+        changed = False
+        for rule in rules:
+            rule_id = rule["id"]
+            if rule_id in fired_rule_ids:
+                continue
+
+            if_all = rule.get("if_all", [])
+            if_any = rule.get("if_any", [])
+
+            all_ok = all(fact in active_facts for fact in if_all)
+            any_ok = True if len(if_any) == 0 else any(fact in active_facts for fact in if_any)
+
+            if all_ok and any_ok:
+                fired_rule_ids.add(rule_id)
+                fired_rules.append(rule_id)
+                advice_text = rule.get("advice", "").strip()
+                if advice_text:
+                    advices.append(f"[{rule_id}] {advice_text}")
+
+                for new_fact in rule.get("then", []):
+                    if new_fact not in active_facts:
+                        active_facts.add(new_fact)
+                        changed = True
+
+    return {
+        "fired_rules": fired_rules,
+        "advices": advices,
+        "active_facts": active_facts,
+    }
