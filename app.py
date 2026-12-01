@@ -1,5 +1,5 @@
 import streamlit as st
-from loan_advisor import BASE_ASSERTIONS, parse_natural_language, run_inference_engine
+from loan_advisor import BASE_ASSERTIONS, RULES, parse_natural_language, run_inference_engine
 
 st.set_page_config(page_title="Loan Advisor Expert System", page_icon="🏦", layout="centered")
 
@@ -21,7 +21,7 @@ if st.button("Run Expert System", type="primary"):
     else:
         try:
             initial_facts = parse_natural_language(cleaned_text)
-            result = run_inference_engine(initial_facts)
+            result = run_inference_engine(initial_facts, RULES)
 
             st.success("Analysis Complete!")
 
@@ -51,3 +51,4 @@ if st.button("Run Expert System", type="primary"):
 
         except Exception as e:
             st.error(f"Error details: {type(e).__name__}: {e}")
+                
