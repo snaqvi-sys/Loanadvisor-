@@ -1,4 +1,5 @@
 import streamlit as st
+import loan_advisor
 from loan_advisor import BASE_ASSERTIONS, parse_natural_language, run_inference_engine
 
 st.set_page_config(page_title="Loan Advisor Expert System", page_icon="🏦", layout="centered")
@@ -14,6 +15,17 @@ user_input = st.text_area(
     height=110,
 )
 
+
+def get_rules_from_module(mod):
+    for attr_name in ("RULES", "rules", "RULE_BASE", "rule_base", "KNOWLEDGE_BASE", "knowledge_base"):
+        if hasattr(mod, attr_name):
+            val = getattr(mod, attr_name)
+            if isinstance(val, dict) and "rules" in val:
+                return val["rules"]
+            return val
+    return []
+
+
 if st.button("Run Expert System", type="primary"):
     cleaned_text = user_input.strip()
     if not cleaned_text:
@@ -21,7 +33,8 @@ if st.button("Run Expert System", type="primary"):
     else:
         try:
             initial_facts = parse_natural_language(cleaned_text)
-            result = run_inference_engine(initial_facts)
+            rules_data = get_rules_from_module(loan_advisor)
+            result = run_inference_engine(initial_facts, rules_data)
 
             st.success("Analysis Complete!")
 
@@ -39,7 +52,7 @@ if st.button("Run Expert System", type="primary"):
 
                 with st.expander("🔎 Initial Assertions, Fired Rules & Final Facts"):
                     st.write("**Initial Matched Assertions:**")
-                    if isinstance(initial_facts, (list, set, tuple)):
+                    if isinstance(initial_facts, (list, set, tuple, dict)):
                         for aid in sorted(initial_facts):
                             desc = BASE_ASSERTIONS.get(aid, "") if isinstance(BASE_ASSERTIONS, dict) else ""
                             st.write(f"- `{aid}`: {desc}" if desc else f"- `{aid}`")
@@ -54,5 +67,4 @@ if st.button("Run Expert System", type="primary"):
 
         except Exception as e:
             st.error(f"Error details: {type(e).__name__}: {e}")
-                        
             
