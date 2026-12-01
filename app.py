@@ -1,5 +1,5 @@
 import streamlit as st
-from loan_advisor import parse_natural_language, run_inference_engine
+from loan_advisor import BASE_ASSERTIONS, parse_natural_language, run_inference_engine
 
 st.set_page_config(page_title="Loan Advisor Expert System", page_icon="🏦", layout="centered")
 
@@ -19,32 +19,40 @@ if st.button("Run Expert System", type="primary"):
     if not cleaned_text:
         st.warning("Pehle koi input likho.")
     else:
-        initial_assertions = parse_natural_language(cleaned_text)
-        result = run_inference_engine(initial_assertions)
+        try:
+            initial_facts = parse_natural_language(cleaned_text)
+            result = run_inference_engine(initial_facts)
 
-        st.success("Analysis Complete!")
+            st.success("Analysis Complete!")
 
-        if isinstance(result, dict):
-            advice_list = result.get("advice", [])
-            fired_rules = result.get("fired_rules", [])
-            final_facts = result.get("facts", initial_assertions)
+            if isinstance(result, dict):
+                advice_list = result.get("advices") or result.get("advice") or []
+                fired_rules = result.get("fired_rules") or result.get("rules_fired") or []
+                final_facts = result.get("facts") or result.get("active_assertions") or initial_facts
 
-            st.subheader("📌 Recommendations & Advice")
-            if advice_list:
-                for item in advice_list:
-                    st.write(f"- {item}")
+                st.subheader("📌 Expert Loan Advice")
+                if advice_list:
+                    for item in advice_list:
+                        st.write(f"- {item}")
+                else:
+                    st.info("Please provide more details about income, employment, or loan type.")
+
+                with st.expander("🔎 Initial Assertions, Fired Rules & Final Facts"):
+                    st.write("**Initial Matched Assertions:**")
+                    if isinstance(initial_facts, (list, set, tuple)):
+                        for aid in sorted(initial_facts):
+                            desc = BASE_ASSERTIONS.get(aid, "") if isinstance(BASE_ASSERTIONS, dict) else ""
+                            st.write(f"- `{aid}`: {desc}" if desc else f"- `{aid}`")
+                    else:
+                        st.write(initial_facts)
+
+                    st.write("**Fired Rules:**", fired_rules)
+                    st.write("**Final Assertions:**", final_facts)
             else:
-                st.info("Koi khaas advice message return nahi hua; derived facts neeche dekho.")
+                st.subheader("📊 Output")
+                st.write(result)
 
-            with st.expander("🔎 Fired Rules & Assertions Details"):
-                st.write("**Initial Assertions:**", initial_assertions)
-                st.write("**Fired Rules:**", fired_rules)
-                st.write("**Final Assertions:**", final_facts)
-        elif isinstance(result, (tuple, list)):
-            st.subheader("📊 Output")
-            for idx, part in enumerate(result, 1):
-                st.write(f"**Part {idx}:**", part)
-        else:
-            st.subheader("📊 Output")
-            st.write(result)
-  
+        except Exception as e:
+            st.error(f"Error details: {type(e).__name__}: {e}")
+                        
+            
