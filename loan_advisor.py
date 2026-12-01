@@ -313,12 +313,12 @@ assert len(BASE_ASSERTIONS) == 300, f"Expected 300 assertions, got {len(BASE_ASS
 # 2. KNOWLEDGE BASE: EXACT 100 RULES
 # ==========================================
 RULES = [
-    {"id": "R001", "if_all": ["A001", "A026", "A023"], "if_any": [], "then": ["A189", "A186"], "advice": "Steady salary and good income support strong repayment capacity."},
-    {"id": "R002", "if_all": ["A001", "A026", "A024"], "if_any": [], "then": ["A189", "A186", "A232"], "advice": "High regular salary gives strong repayment capacity and negotiating power."},
-    {"id": "R003", "if_all": ["A001", "A026", "A025"], "if_any": [], "then": ["A189", "A186", "A232"], "advice": "Very high regular salary supports top-tier borrowing capacity."},
-    {"id": "R004", "if_all": ["A001", "A022", "A076"], "if_any": [], "then": ["A190", "A186"], "advice": "Moderate income with low existing debt gives manageable repayment capacity."},
-    {"id": "R005", "if_all": ["A001", "A021"], "if_any": [], "then": ["A190", "A211"], "advice": "Lower salary suggests keeping loan size modest or looking at smaller loan tiers."},
-    {"id": "R006", "if_all": ["A001", "A020"], "if_any": [], "then": ["A191", "A188", "A238"], "advice": "Very low income creates high stress if taking on new debt."},
+    {"id": "R001", "if_all": ["A001", "A023"], "if_any": [], "then": ["A189", "A186"], "advice": "Salaried employment with good income supports steady repayment capacity."},
+    {"id": "R002", "if_all": ["A001", "A024"], "if_any": [], "then": ["A189", "A186", "A232"], "advice": "High income for a salaried applicant gives strong repayment and negotiation leverage."},
+    {"id": "R003", "if_all": ["A001", "A025"], "if_any": [], "then": ["A189", "A186", "A232"], "advice": "Very high income supports strong borrowing capacity."},
+    {"id": "R004", "if_all": ["A001", "A022"], "if_any": [], "then": ["A190", "A187"], "advice": "Moderate income indicates manageable repayment if installments stay modest."},
+    {"id": "R005", "if_all": ["A001", "A021"], "if_any": [], "then": ["A190", "A211"], "advice": "Lower income suggests smaller loan amounts and careful budgeting."},
+    {"id": "R006", "if_all": ["A001", "A020"], "if_any": [], "then": ["A191", "A188", "A238"], "advice": "Very low income increases budget strain when taking new debt."},
     {"id": "R007", "if_all": ["A002", "A059", "A019"], "if_any": [], "then": ["A189", "A186"], "advice": "Established self-employment with documented profit supports reliability."},
     {"id": "R008", "if_all": ["A003", "A057", "A019"], "if_any": [], "then": ["A189", "A209"], "advice": "Growing business with solid track record fits business financing."},
     {"id": "R009", "if_all": ["A002", "A027"], "if_any": [], "then": ["A187", "A190", "A224"], "advice": "Irregular income requires extra cash buffer before committing to fixed installments."},
@@ -355,4 +355,4 @@ RULES = [
     {"id": "R040", "if_all": ["A094", "A068"], "if_any": [], "then": ["A187", "A193", "A292"], "advice": "Settling past obligations and paying on time helps rebuild standing."},
     {"id": "R041", "if_all": ["A121", "A189"], "if_any": [], "then": ["A206", "A192"], "advice": "A personal loan fits when you have solid repayment capacity for general needs."},
     {"id": "R042", "if_all": ["A121", "A131"], "if_any": [], "then": ["A216", "A198", "A226"], "advice": "Large unsecured personal loans often carry higher interest rates."},
-    {"id": "R043", "if_all": ["A122", "A163"], "if_any": ["A138", "A139"], "then": ["A207", "A221", "A177"], "advice": "Home financing fits w
+    {"id": "R043", "if_all": ["A122", "A163"], "if_any": ["A138", "A139"], "then": ["A207", "A221", "A177"], "advice": "Home financing fits when down payment is ready and prope
