@@ -17,11 +17,24 @@ user_input = st.text_area(
 
 
 def get_rules_from_module(mod):
-    for attr_name in ("RULES", "rules", "RULE_BASE", "rule_base", "KNOWLEDGE_BASE", "knowledge_base"):
-        if hasattr(mod, attr_name):
-            val = getattr(mod, attr_name)
+    candidate_names = (
+        "RULES", "rules", "RULE_BASE", "rule_base", "EXPERT_RULES", "expert_rules",
+        "LOAN_RULES", "loan_rules", "INFERENCE_RULES", "inference_rules",
+        "KNOWLEDGE_BASE", "knowledge_base", "KB", "kb"
+    )
+    for name in candidate_names:
+        if hasattr(mod, name):
+            val = getattr(mod, name)
             if isinstance(val, dict) and "rules" in val:
                 return val["rules"]
+            if isinstance(val, (list, tuple, dict)) and len(val) > 0:
+                return val
+
+    for attr_name in dir(mod):
+        if attr_name.startswith("_"):
+            continue
+        val = getattr(mod, attr_name)
+        if isinstance(val, list) and len(val) > 0 and isinstance(val[0], dict):
             return val
     return []
 
@@ -67,4 +80,4 @@ if st.button("Run Expert System", type="primary"):
 
         except Exception as e:
             st.error(f"Error details: {type(e).__name__}: {e}")
-            
+    
