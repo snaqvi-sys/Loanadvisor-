@@ -355,4 +355,4 @@ RULES = [
     {"id": "R040", "if_all": ["A094", "A068"], "if_any": [], "then": ["A187", "A193", "A292"], "advice": "Settling past obligations and paying on time helps rebuild standing."},
     {"id": "R041", "if_all": ["A121", "A189"], "if_any": [], "then": ["A206", "A192"], "advice": "A personal loan fits when you have solid repayment capacity for general needs."},
     {"id": "R042", "if_all": ["A121", "A131"], "if_any": [], "then": ["A216", "A198", "A226"], "advice": "Large unsecured personal loans often carry higher interest rates."},
-    {"id": "R043", "if_all": ["A122", "A163"], "if_any": ["A138", "A139"], "then": ["A207", "A221", "A177"], "advice": "Home financing fits when down payment is ready and prope
+    {"id": "R043", "if_all": ["A122", "A163"], "if_any": ["A138", "A139"], "then": ["A207", "A221", "A177"], "advice": "Home financing fits when down payment is ready and property title/valuation are verified."},
